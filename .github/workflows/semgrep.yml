@@ -1,6 +1,5 @@
 name: Semgrep SAST Scan
 
-# Configura cuándo se ejecutará el pipeline
 on:
   push:
     branches: [ "main" ]
@@ -13,11 +12,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Paso 1: Descargar el código del repositorio en la máquina virtual
       - name: Checkout repository code
         uses: actions/checkout@v4
 
-      # Paso 2: Ejecutar el contenedor oficial de Semgrep para escanear
+      # Ejecutamos Semgrep forzando un código de error si hay hallazgos con '--error'
       - name: Run Semgrep OSS CLI
         run: |
-          docker run --rm -v "${{ github.workspace }}:/src" returntocorp/semgrep semgrep scan --config auto
+          docker run --rm -v "${{ github.workspace }}:/src" returntocorp/semgrep semgrep scan --config auto --error
